@@ -16,21 +16,14 @@ import pytest
 # PARTIE 1 : TESTS EXEMPLES (Apprenez de ceux-ci !)
 # =============================================================================
 
+
+
 def test_root_endpoint(client):
-    """
-    EXEMPLE : Tester un point de terminaison GET simple.
-
-    Ce test vous montre le pattern de base :
-    1. Faire une requête avec client.get()
-    2. Vérifier le code de statut
-    3. Vérifier les données de la réponse
-    """
-    # ACT : Faire une requête GET
     response = client.get("/")
-
-    # ASSERT : Vérifier la réponse
     assert response.status_code == 200
-    assert "Welcome to TaskFlow API" in response.json()["message"]
+    data = response.json()
+    assert data["message"] == "Welcome to TaskFlow API - déployé automatiquement !"
+
 
 
 def test_health_check(client):
